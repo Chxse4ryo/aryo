@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio Aryo Putra Dikiyanto</title>
+<meta name="description" content="Portofolio Aryo Putra Dikiyanto, mahasiswa S1 Manajemen Universitas Mitra Bangsa">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0d1117; --bg2:#121824; --card:#171f2e; --line:#283246;
+    --text:#e8edf5; --muted:#9aa6bb; --accent:#f5b942; --accent-ink:#1b1405;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:72px}
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1080px,100% - 40px);margin:auto}
+
+  /* Navigasi */
+  header{position:sticky;top:0;z-index:20;background:rgba(13,17,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;justify-content:space-between;align-items:center;height:68px}
+  .logo{font-weight:800;font-size:1.2rem}
+  .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav a{color:var(--muted);font-weight:500;font-size:.95rem;transition:color .2s}
+  nav a:hover,nav a.active{color:var(--accent)}
+  .menu-btn{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+
+  /* Hero */
+  .hero{min-height:calc(100vh - 68px);display:flex;align-items:center;text-align:center;position:relative;
+    background:linear-gradient(rgba(13,17,23,.72),rgba(13,17,23,.95)),url('kacamata.png') center/cover,
+    radial-gradient(circle at 50% 20%,#24324f,#0d1117 70%)}
+  .badge{display:inline-block;border:1px solid var(--line);background:var(--card);padding:6px 16px;border-radius:99px;font-size:.85rem;color:var(--accent);margin-bottom:22px}
+  .hero h1{font-size:clamp(2.3rem,7vw,4.5rem);line-height:1.15;font-weight:800;letter-spacing:-.02em}
+  .hero h1 span{color:var(--accent)}
+  .hero p{color:var(--muted);font-size:1.1rem;margin:18px auto 32px;max-width:520px}
+  .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:13px 28px;border-radius:12px;font-weight:700;border:1px solid var(--accent);cursor:pointer;font-family:inherit;font-size:.95rem;transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(245,185,66,.2)}
+  .btn-solid{background:var(--accent);color:var(--accent-ink)}
+  .btn-line{background:transparent;color:var(--accent)}
+
+  /* Bagian umum */
+  section.block{padding:96px 0}
+  .alt{background:var(--bg2)}
+  .title{text-align:center;margin-bottom:52px}
+  .title h2{font-size:2.1rem;font-weight:800}
+  .title h2::after{content:'';display:block;width:56px;height:4px;background:var(--accent);border-radius:4px;margin:10px auto 14px}
+  .title p{color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+
+  /* Tentang */
+  .about{display:grid;grid-template-columns:340px 1fr;gap:48px;align-items:center}
+  .photo{aspect-ratio:4/5;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:linear-gradient(135deg,#263556,#171f2e);box-shadow:14px 14px 0 rgba(245,185,66,.18)}
+  .photo img,.shot img{width:100%;height:100%;object-fit:cover}
+  .about h3{font-size:1.8rem;margin-bottom:20px}
+  .data{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+  .data div{padding:14px 18px;min-width:0}
+  .data small{display:block;color:var(--muted);font-size:.8rem}
+  .data strong{font-weight:600;overflow-wrap:anywhere}
+
+  /* Riwayat */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .cols h3{margin-bottom:24px;font-size:1.3rem}
+  .timeline{border-left:2px solid var(--line);padding-left:26px}
+  .item{position:relative;padding:18px 22px;margin-bottom:18px}
+  .item::before{content:'';position:absolute;left:-35px;top:26px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px var(--bg2)}
+  .item h4{font-size:1.05rem}
+  .item p{color:var(--muted);font-size:.95rem}
+
+  /* Kegiatan */
+  .filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+  .filters button{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:9px 22px;border-radius:99px;font:600 .9rem 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+  .filters button.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .work{overflow:hidden;cursor:pointer;text-align:left;color:inherit;font-family:inherit;transition:transform .25s,border-color .25s}
+  .work:hover{transform:translateY(-6px);border-color:var(--accent)}
+  .work.hide{display:none}
+  .shot{display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;overflow:hidden;background:linear-gradient(135deg,#263556,#1b2436);font-size:2.6rem}
+  .work .info{display:block;padding:16px 18px}
+  .work strong{display:block;font-size:1rem}
+  .work small{color:var(--muted);font-size:.85rem}
+
+  /* Popup foto */
+  dialog{margin:auto;border:0;background:transparent;color:var(--text);max-width:min(900px,92vw);text-align:center}
+  dialog::backdrop{background:rgba(0,0,0,.88)}
+  dialog img{max-height:75vh;margin:auto;border-radius:12px}
+  dialog p{margin:14px 0}
+
+  /* Kontak */
+  .contact{display:grid;grid-template-columns:1fr 1.5fr;gap:28px}
+  .infos{display:flex;flex-direction:column;gap:14px}
+  .info{display:flex;gap:16px;align-items:center;padding:20px;min-width:0}
+  .info .ico{font-size:1.5rem}
+  .info div{min-width:0;overflow-wrap:anywhere}
+  .info small{display:block;color:var(--muted)}
+  a.info:hover{border-color:var(--accent)}
+  form{padding:28px;display:grid;grid-template-columns:1fr;gap:14px}
+  input,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px 16px;color:var(--text);font:inherit;resize:vertical}
+  input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+
+  footer{text-align:center;padding:48px 0;border-top:1px solid var(--line);color:var(--muted)}
+  footer h3{color:var(--text);margin-bottom:6px}
+  footer .copy{margin-top:20px;font-size:.85rem}
+
+  /* Animasi muncul */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+  .reveal.show{opacity:1;transform:none}
+
+  @media (max-width:860px){
+    .menu-btn{display:block}
+    nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:var(--bg2);flex-direction:column;gap:14px;padding:20px;border-bottom:1px solid var(--line)}
+    nav ul.open{display:flex}
+    .about,.cols,.contact{grid-template-columns:1fr}
+    .photo{max-width:340px;width:100%;margin:auto}
+    .grid{grid-template-columns:1fr 1fr}
+    section.block{padding:68px 0}
+  }
+  @media (max-width:560px){ .grid,.data{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#hero" class="logo">Porto<span>folio.</span></a>
+    <nav>
+      <button class="menu-btn" aria-label="Buka menu">☰</button>
+      <ul>
+        <li><a href="#hero">Beranda</a></li>
+        <li><a href="#about">Tentang Saya</a></li>
+        <li><a href="#resume">Riwayat</a></li>
+        <li><a href="#portfolio">Kegiatan</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="wrap">
+      <span class="badge">Mahasiswa S1 Manajemen</span>
+      <h1>Halo, saya <span>Aryo</span><br>atau sering dipanggil Ryo</h1>
+      <p>Saya sedang kuliah di Universitas Mitra Bangsa.</p>
+      <div class="btns">
+        <a href="#about" class="btn btn-solid">Kenalan Yuk</a>
+        <a href="#contact" class="btn btn-line">Hubungi Saya</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="title reveal">
+        <h2>Tentang Saya</h2>
+        <p>Saya mahasiswa semester 3 jurusan S1 Manajemen di Universitas Mitra Bangsa.</p>
+      </div>
+      <div class="about reveal">
+        <div class="photo"><img src="c:\Users\Lenovo\Downloads\foto-profil.jpg" alt="Foto Aryo"></div>
+        <div>
+          <h3>Aryo Putra Dikiyanto</h3>
+          <div class="data">
+            <div class="card"><small>NIM</small><strong>311251390026</strong></div>
+            <div class="card"><small>Kelas</small><strong>AA2</strong></div>
+            <div class="card"><small>Tanggal lahir</small><strong>23 Juli 2007</strong></div>
+            <div class="card"><small>Domisili</small><strong>Bogor</strong></div>
+            <div class="card"><small>Nomor HP</small><strong>0858-8092-7492</strong></div>
+            <div class="card"><small>Email</small><strong>arychxse23@gmail.com</strong></div>
+          </div>
+          <p>Saat ini saya masih kuliah sambil terus belajar. Kalau ada yang ingin mengajak kerja sama atau sekadar berkenalan, silakan hubungi saya.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="resume">
+    <div class="wrap">
+      <div class="title reveal">
+        <h2>Riwayat</h2>
+        <p>Sekolah saya dan cerita selama kuliah.</p>
+      </div>
+      <div class="cols">
+        <div class="reveal">
+          <h3>🎓 Pendidikan</h3>
+          <div class="timeline">
+            <div class="card item"><h4>SD Yapina</h4><p>2013 - 2018</p></div>
+            <div class="card item"><h4>Pariwisata</h4><p>2018 - 2021</p></div>
+            <div class="card item"><h4>Albas Syariah</h4><p>2021 - 2024</p></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <h3>🏛️ Universitas Mitra Bangsa</h3>
+          <div class="timeline">
+            <div class="card item"><h4>Semester 1</h4><p>Berkenalan dengan orang baru yang ada di lingkungan kampus.</p></div>
+            <div class="card item"><h4>Semester 2</h4><p>Mengenal lebih dalam tentang dunia kerja dan mengembangkan soft skills.</p></div>
+            <div class="card item"><h4>Semester 3</h4><p>Belajar cara merancang usaha, mengelola karyawan, mengatur keuangan, menjaga mutu, dan memahami jual beli lewat internet.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="portfolio">
+    <div class="wrap">
+      <div class="title reveal">
+        <h2>Kegiatan</h2>
+        <p>Beberapa foto dari kegiatan yang pernah saya ikuti.</p>
+      </div>
+      <div class="filters">
+        <button class="active" data-filter="semua">Semua</button>
+        <button data-filter="akademik">Akademik</button>
+        <button data-filter="acara">Acara Kampus</button>
+      </div>
+      <div class="grid reveal">
+        <button class="card work" data-cat="akademik">
+          <span class="shot"><img src="c:\Users\Lenovo\Downloads\WhatsApp Image 2026-12-14 at 10.15.41.jpeg" alt="Belajar materi e-commerce"></span>
+          <span class="info"><strong>Belajar Materi E-commerce</strong><small>Akademik</small></span>
+        </button>
+        <button class="card work" data-cat="acara">
+          <span class="shot"><img src="c:\Users\Lenovo\OneDrive\Pictures\Camera Roll\DSC03402.JPG" alt="Menjadi panitia pentas seni"></span>
+          <span class="info"><strong>Menjadi Panitia Pentas Seni</strong><small>Acara Kampus</small></span>
+        </button>
+        <button class="card work" data-cat="akademik">
+          <span class="shot"><img src="c:\Users\Lenovo\Downloads\WhatsApp Image 2026-12-27 at 20.08.57.jpeg" alt="Foto bersama setelah UAS"></span>
+          <span class="info"><strong>Selesai UAS Semester 2</strong><small>Akademik</small></span>
+        </button>
+        <button class="card work" data-cat="akademik">
+          <span class="shot"><img src="c:\Users\Lenovo\Downloads\WhatsApp Image 2026-12-27 at 22.34.52.jpeg" alt="Mengikuti seminar Kampus"></span>
+          <span class="info"><strong>Mengikuti seminar Kampus</strong><small>Akademik</small></span>
+        </button>
+        <button class="card work" data-cat="acara">
+          <span class="shot"><img src="c:\Users\Lenovo\Downloads\DSC03315.JPG" alt="Menjadi petugas upacara di kampus"></span>
+          <span class="info"><strong>Petugas Upacara di Kampus</strong><small>Acara Kampus</small></span>
+        </button>
+        <button class="card work" data-cat="acara">
+          <span class="shot"><img src="c:\Users\Lenovo\Downloads\WhatsApp Image 2026-12-27 at 22.32.26.jpeg" alt="Mengikuti turnamen MLBB di kampus"></span>
+          <span class="info"><strong>Turnamen MLBB di Kampus</strong><small>Acara Kampus</small></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="contact">
+    <div class="wrap">
+      <div class="title reveal">
+        <h2>Kontak</h2>
+        <p>Kalau ingin menghubungi saya, bisa lewat sini.</p>
+      </div>
+      <div class="contact reveal">
+        <div class="infos">
+          <div class="card info"><span class="ico">📍</span><div><small>Alamat</small>Bogor</div></div>
+          <a class="card info" href="https://wa.me/6285880927492" target="_blank" rel="noopener"><span class="ico">📱</span><div><small>WhatsApp</small>0858-8092-7492</div></a>
+          <a class="card info" href="mailto:arychxse23@gmail.com"><span class="ico">✉️</span><div><small>Email</small>arychxse23@gmail.com</div></a>
+        </div>
+        <form class="card">
+          <input name="nama" placeholder="Nama kamu" required>
+          <input name="subjek" placeholder="Soal apa?" required>
+          <textarea name="pesan" rows="6" placeholder="Tulis pesanmu di sini" required></textarea>
+          <button class="btn btn-solid" type="submit">Kirim lewat WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <h3>Sampai di sini dulu</h3>
+    <p>Terima kasih sudah melihat-lihat. Kalau tertarik, jangan ragu kirim pesan, ya.</p>
+    <p class="copy">Hak Cipta © Aryo Putra Dikiyanto</p>
+  </div>
+</footer>
+
+<dialog>
+  <img src="data:," alt="">
+  <p></p>
+  <form method="dialog" style="display:block;padding:0"><button class="btn btn-solid">Tutup</button></form>
+</dialog>
+
+<script>
+  // Menu di HP
+  const menu = document.querySelector('nav ul');
+  document.querySelector('.menu-btn').onclick = () => menu.classList.toggle('open');
+  menu.onclick = () => menu.classList.remove('open');
+
+  // Kalau foto belum ada, tampilkan ikon pengganti
+  document.querySelectorAll('.shot img, .photo img').forEach(img => {
+    const ganti = () => {
+      const box = img.parentElement;
+      box.style.display = 'flex';
+      box.style.alignItems = box.style.justifyContent = 'center';
+      box.style.fontSize = '2.6rem';
+      img.replaceWith('📷');
+    };
+    if (img.complete && !img.naturalWidth) ganti(); else img.onerror = ganti;
+  });
+
+  // Filter kegiatan
+  const tombol = document.querySelectorAll('.filters button');
+  tombol.forEach(b => b.onclick = () => {
+    tombol.forEach(x => x.classList.toggle('active', x === b));
+    document.querySelectorAll('.work').forEach(w =>
+      w.classList.toggle('hide', b.dataset.filter !== 'semua' && w.dataset.cat !== b.dataset.filter));
+  });
+
+  // Klik foto untuk memperbesar
+  const popup = document.querySelector('dialog');
+  document.querySelectorAll('.work').forEach(w => w.onclick = () => {
+    const img = w.querySelector('img');
+    if (!img) return;
+    popup.querySelector('img').src = img.src;
+    popup.querySelector('img').alt = img.alt;
+    popup.querySelector('p').textContent = img.alt;
+    popup.showModal();
+  });
+
+  // Kirim pesan ke WhatsApp
+  document.querySelector('#contact form').onsubmit = e => {
+    e.preventDefault();
+    const f = e.target.elements;
+    const teks = `Halo Ryo, saya ${f.nama.value}.\nPerihal: ${f.subjek.value}\n\n${f.pesan.value}`;
+    window.open('https://wa.me/6285880927492?text=' + encodeURIComponent(teks), '_blank');
+  };
+
+  // Animasi muncul saat di-scroll
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver(list => list.forEach(x => {
+      if (x.isIntersecting) { x.target.classList.add('show'); obs.unobserve(x.target); }
+    }), { threshold: 0.05 });
+    document.querySelectorAll('.reveal').forEach(el => { el.classList.add('reveal'); obs.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('show'));
+  }
+</script>
+</body>
+</html>
