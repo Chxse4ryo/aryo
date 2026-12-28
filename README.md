@@ -1,2 +1,0 @@
-# aryo
-icikiwir
